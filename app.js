@@ -36,7 +36,7 @@
   party.hasTime = hasParty ? !!W.party.time : cer.hasTime;
   $("#coverDate").textContent = `${party.day} tháng ${pad(party.m)}, ${party.y}`;
   $("#heroDate").textContent = `${pad(party.day)} . ${pad(party.m)} . ${party.y}`;
-  $("#footerNames").textContent = `${W.groom.short} & ${W.bride.short}`;
+  $("#footerNames").innerHTML = `<span>${esc(W.groom.short)}</span><i>&amp;</i><span>${esc(W.bride.short)}</span>`;
 
   function dateBox(p) {
     return `<div class="side">${DOW[p.wd]}</div>
