@@ -94,7 +94,11 @@ window.WEDDING = {
 
   // Hộp quà mừng — bỏ trống để ẩn. Mẫu:
   // { label: "Mừng cưới đến chú rể", bank: "Vietcombank", account: "0123456789", name: "LE TRUNG DUNG", qr: "images/qr-groom.png" }
-  gifts: [],
+  // Hộp quà mừng. Chưa có số tài khoản thì để account: "" (nút sao chép tự ẩn).
+  gifts: [
+    { label: "Mừng cưới đến chú rể", qr: "images/qr-groom.svg", bank: "Đang cập nhật", account: "", name: "LÊ TRUNG DŨNG" },
+    { label: "Mừng cưới đến cô dâu", qr: "images/qr-bride.svg", bank: "Đang cập nhật", account: "", name: "PHẠM QUỲNH CHI" },
+  ],
 
   footer: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
 };

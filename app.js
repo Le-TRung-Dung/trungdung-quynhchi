@@ -154,9 +154,9 @@
       <p class="upper small">${esc(g.label)}</p>
       <img src="${esc(g.qr)}" alt="Mã QR ${esc(g.bank)}">
       <p><b>${esc(g.bank)}</b></p>
-      <p class="acc">${esc(g.account)}</p>
+      ${g.account ? `<p class="acc">${esc(g.account)}</p>` : ""}
       <p class="muted">${esc(g.name)}</p>
-      <button class="copy" data-acc="${esc(g.account)}">Sao chép số tài khoản</button>
+      ${g.account ? `<button class="copy" data-acc="${esc(g.account)}">Sao chép số tài khoản</button>` : ""}
     </div>`).join("");
   $("#gifts").onclick = async (e) => {
     const b = e.target.closest(".copy"); if (!b) return;
