@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp Cưới</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của chúng tôi." />
+  <meta property="og:title" content="Thiệp Cưới" />
+  <meta property="og:image" content="images/cover.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- SVG nhành hoa khô dùng chung -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 120 260">
+        <g fill="none" stroke="#9c7b62" stroke-width="1.2" stroke-linecap="round">
+          <path d="M60 258 C58 200 62 140 50 80 C45 55 40 30 30 8" />
+          <path d="M57 190 C70 170 85 160 100 150" />
+          <path d="M55 150 C40 135 25 128 10 125" />
+          <path d="M53 115 C66 98 80 88 95 80" />
+          <path d="M50 82 C38 70 26 64 15 60" />
+          <path d="M45 55 C55 42 64 34 76 28" />
+        </g>
+        <g fill="#c9a98c">
+          <circle cx="100" cy="150" r="5"/><circle cx="94" cy="143" r="4"/><circle cx="105" cy="143" r="3.5"/>
+          <circle cx="10" cy="125" r="5"/><circle cx="16" cy="118" r="4"/><circle cx="5" cy="117" r="3.5"/>
+          <circle cx="95" cy="80" r="4.5"/><circle cx="89" cy="74" r="3.5"/><circle cx="100" cy="73" r="3"/>
+          <circle cx="15" cy="60" r="4.5"/><circle cx="21" cy="54" r="3.5"/><circle cx="10" cy="53" r="3"/>
+          <circle cx="76" cy="28" r="4"/><circle cx="30" cy="8" r="4"/><circle cx="25" cy="14" r="3"/>
+        </g>
+        <g fill="#e2cdb8">
+          <circle cx="98" cy="157" r="3"/><circle cx="12" cy="131" r="3"/><circle cx="92" cy="86" r="2.5"/>
+          <circle cx="18" cy="66" r="2.5"/><circle cx="70" cy="32" r="2.5"/><circle cx="35" cy="12" r="2.5"/>
+        </g>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2.3 4 6.3 4c2.3 0 3.9 1.3 5.7 3.3C13.8 5.3 15.4 4 17.7 4c4 0 6 4.3 4.3 7.7C19.5 16.4 12 21 12 21z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="petals" aria-hidden="true"></div>
+
+  <!-- ======= MÀN HÌNH BÌA ======= -->
+  <div id="cover" class="cover">
+    <div class="cover-card">
+      <svg class="sprig sprig-l"><use href="#sprig"/></svg>
+      <svg class="sprig sprig-r"><use href="#sprig"/></svg>
+      <div class="cover-heart"><svg><use href="#heart"/></svg></div>
+      <h1 class="cover-names">
+        <span data-bind="groom.short"></span>
+        <small>&amp;</small>
+        <span data-bind="bride.short"></span>
+      </h1>
+      <div class="divider"><span></span><svg><use href="#heart"/></svg><span></span></div>
+      <p class="cover-date" id="coverDate"></p>
+      <p class="cover-invite">Thân Mời</p>
+      <button id="openBtn" class="btn">Mở thiệp</button>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn" aria-label="Bật/tắt nhạc" hidden>♪</button>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">The Wedding Of</p>
+      <h2 class="script hero-names"><span data-bind="groom.short"></span><i>&amp;</i><span data-bind="bride.short"></span></h2>
+      <div class="hero-photo reveal">
+        <div class="tape"></div>
+        <img id="coverImg" alt="Ảnh cưới" />
+      </div>
+      <svg class="sprig hero-sprig"><use href="#sprig"/></svg>
+      <p class="hero-date script" id="heroDate"></p>
+    </section>
+
+    <!-- THÔNG TIN LỄ CƯỚI -->
+    <section class="section paper">
+      <h3 class="title reveal">Thông Tin Lễ Cưới</h3>
+      <div class="families reveal">
+        <div class="family">
+          <p class="label">Nhà Trai</p>
+          <p>Ông <b data-bind="groomFamily.father"></b></p>
+          <p>Bà <b data-bind="groomFamily.mother"></b></p>
+          <p class="muted" data-bind="groomFamily.address"></p>
+        </div>
+        <div class="family">
+          <p class="label">Nhà Gái</p>
+          <p>Ông <b data-bind="brideFamily.father"></b></p>
+          <p>Bà <b data-bind="brideFamily.mother"></b></p>
+          <p class="muted" data-bind="brideFamily.address"></p>
+        </div>
+      </div>
+      <p class="upper reveal">Trân trọng báo tin<br/>Lễ thành hôn của con chúng tôi</p>
+      <div class="couple reveal">
+        <div><p class="script big" data-bind="groom.full"></p><p class="upper small" data-bind="groom.role"></p></div>
+        <p class="script amp">&amp;</p>
+        <div><p class="script big" data-bind="bride.full"></p><p class="upper small" data-bind="bride.role"></p></div>
+      </div>
+      <p class="upper reveal">Lễ thành hôn được cử hành tại</p>
+      <p class="place reveal" data-bind="ceremony.place"></p>
+      <p class="upper small reveal">Vào lúc</p>
+      <div class="datebox reveal" id="ceremonyDate"></div>
+      <p class="muted italic reveal" data-bind="ceremony.lunar"></p>
+    </section>
+
+    <!-- ALBUM -->
+    <section class="section">
+      <h3 class="title reveal">Album Ảnh</h3>
+      <div class="album reveal">
+        <button class="nav prev" aria-label="Ảnh trước">‹</button>
+        <div class="album-track" id="albumTrack"></div>
+        <button class="nav next" aria-label="Ảnh sau">›</button>
+      </div>
+      <p class="album-count" id="albumCount"></p>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+
+    <!-- TIỆC CƯỚI -->
+    <section class="section paper">
+      <h3 class="title reveal">Thông Tin Tiệc Cưới</h3>
+      <p class="upper small reveal">Tiệc cưới sẽ diễn ra vào lúc:</p>
+      <div class="datebox reveal" id="partyDate"></div>
+      <p class="muted italic reveal" data-bind="party.lunar"></p>
+      <div class="two reveal">
+        <div><p class="upper small">Đón khách</p><p class="time" data-bind="party.welcome"></p></div>
+        <div><p class="upper small">Khai tiệc</p><p class="time" data-bind="party.start"></p></div>
+      </div>
+
+      <div class="calendar reveal" id="calendar"></div>
+
+      <div class="countdown reveal" id="countdown">
+        <div><b id="cdD">0</b><span>Ngày</span></div>
+        <div><b id="cdH">0</b><span>Giờ</span></div>
+        <div><b id="cdM">0</b><span>Phút</span></div>
+        <div><b id="cdS">0</b><span>Giây</span></div>
+      </div>
+
+      <div class="btn-row reveal">
+        <a class="btn" id="gcalBtn" target="_blank" rel="noopener">Thêm vào lịch</a>
+        <a class="btn btn-outline" href="#rsvp">Xác nhận tham dự</a>
+      </div>
+    </section>
+
+    <!-- ĐỊA ĐIỂM -->
+    <section class="section">
+      <h3 class="title reveal">Tiệc Cưới Sẽ Tổ Chức Tại</h3>
+      <p class="place reveal" data-bind="party.venue"></p>
+      <p class="muted reveal" data-bind="party.address"></p>
+      <div class="map reveal"><iframe id="mapFrame" loading="lazy" title="Bản đồ"></iframe></div>
+      <a class="btn reveal" id="mapBtn" target="_blank" rel="noopener">Chỉ đường</a>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="section paper">
+      <h3 class="title reveal">Dress Code</h3>
+      <p class="muted italic reveal" data-bind="dressCode.note"></p>
+      <div class="swatches reveal" id="swatches"></div>
+    </section>
+
+    <!-- LỊCH TRÌNH -->
+    <section class="section">
+      <h3 class="title reveal">Lịch Trình Ngày Cưới</h3>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section paper" id="rsvp">
+      <h3 class="title reveal">Xác Nhận Tham Dự</h3>
+      <form class="form reveal" id="rsvpForm">
+        <input type="hidden" name="_type" value="RSVP" />
+        <input name="name" placeholder="Họ và tên *" required />
+        <input name="phone" placeholder="Số điện thoại" />
+        <select name="side">
+          <option>Khách nhà trai</option>
+          <option>Khách nhà gái</option>
+        </select>
+        <select name="attend">
+          <option value="yes">Tôi sẽ tham dự</option>
+          <option value="no">Rất tiếc, tôi không thể tham dự</option>
+        </select>
+        <select name="guests">
+          <option value="1">1 người</option><option value="2">2 người</option>
+          <option value="3">3 người</option><option value="4">4+ người</option>
+        </select>
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="form-msg" id="rsvpMsg"></p>
+      </form>
+    </section>
+
+    <!-- SỔ LƯU BÚT -->
+    <section class="section">
+      <h3 class="title reveal">Sổ Lưu Bút</h3>
+      <form class="form reveal" id="wishForm">
+        <input type="hidden" name="_type" value="Wish" />
+        <input name="name" placeholder="Tên của bạn *" required />
+        <textarea name="message" rows="3" placeholder="Gửi lời chúc đến cô dâu chú rể... *" required></textarea>
+        <button class="btn" type="submit">Gửi lời chúc</button>
+      </form>
+      <div class="wishes" id="wishes"></div>
+    </section>
+
+    <!-- HỘP QUÀ -->
+    <section class="section paper">
+      <h3 class="title reveal">Hộp Quà Mừng</h3>
+      <button class="giftbox reveal" id="giftBtn" aria-label="Mở hộp quà">
+        <span class="lid"></span><span class="box"></span><span class="ribbon"></span>
+      </button>
+      <p class="muted italic">Nhấn để mở</p>
+    </section>
+
+    <footer class="footer">
+      <svg class="sprig footer-sprig"><use href="#sprig"/></svg>
+      <p class="script big" id="footerNames"></p>
+      <p class="muted italic" data-bind="footer"></p>
+    </footer>
+  </main>
+
+  <!-- Modal quà -->
+  <div class="modal" id="giftModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" aria-label="Đóng">×</button>
+      <h3 class="title">Gửi Quà Mừng</h3>
+      <div class="gifts" id="gifts"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox ảnh -->
+  <div class="modal lightbox" id="lightbox" hidden>
+    <button class="modal-close" aria-label="Đóng">×</button>
+    <img id="lightboxImg" alt="" />
+  </div>
+
+  <audio id="bgm" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

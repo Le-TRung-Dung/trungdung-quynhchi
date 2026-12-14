@@ -1,0 +1,214 @@
+(function () {
+  const W = window.WEDDING;
+  const $ = (s, r = document) => r.querySelector(s);
+  const TZ = "Asia/Ho_Chi_Minh";
+  const DOW = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Lấy ngày/giờ theo giờ Việt Nam, không phụ thuộc máy khách
+  function parts(iso) {
+    const d = new Date(iso);
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false,
+      }).formatToParts(d).map((x) => [x.type, x.value])
+    );
+    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    return { d, y: +p.year, m: +p.month, day: +p.day, hh: p.hour, mm: p.minute, wd };
+  }
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // ---------- Bind text ----------
+  document.querySelectorAll("[data-bind]").forEach((el) => {
+    const v = el.dataset.bind.split(".").reduce((o, k) => (o ? o[k] : ""), W);
+    el.textContent = v || "";
+  });
+  document.title = `Thiệp Cưới ${W.groom.short} & ${W.bride.short}`;
+
+  const party = parts(W.party.datetime);
+  const cer = parts(W.ceremony.datetime);
+  $("#coverDate").textContent = `${party.day} tháng ${pad(party.m)}, ${party.y}`;
+  $("#heroDate").textContent = `${pad(party.day)} . ${pad(party.m)} . ${party.y}`;
+  $("#footerNames").textContent = `${W.groom.short} & ${W.bride.short}`;
+
+  function dateBox(p) {
+    return `<div class="side">${DOW[p.wd]}</div>
+      <div><span class="hour">${p.hh}:${p.mm}</span><span class="day">${pad(p.day)}</span></div>
+      <div class="side">Tháng ${pad(p.m)}<br/>${p.y}</div>`;
+  }
+  $("#ceremonyDate").innerHTML = dateBox(cer);
+  $("#partyDate").innerHTML = dateBox(party);
+
+  // ---------- Images ----------
+  $("#coverImg").src = W.cover;
+  const track = $("#albumTrack"), thumbs = $("#thumbs");
+  W.album.forEach((src, i) => {
+    track.insertAdjacentHTML("beforeend", `<img src="${esc(src)}" alt="Ảnh ${i + 1}" loading="lazy" data-i="${i}">`);
+    thumbs.insertAdjacentHTML("beforeend", `<img src="${esc(src)}" alt="" loading="lazy" data-i="${i}">`);
+  });
+  let idx = 0, timer;
+  function go(i) {
+    idx = (i + W.album.length) % W.album.length;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    $("#albumCount").textContent = `${idx + 1} / ${W.album.length}`;
+    thumbs.querySelectorAll("img").forEach((t, j) => t.classList.toggle("active", j === idx));
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 4500);
+  }
+  $(".album .prev").onclick = () => go(idx - 1);
+  $(".album .next").onclick = () => go(idx + 1);
+  thumbs.onclick = (e) => e.target.dataset.i && go(+e.target.dataset.i);
+  let sx = 0;
+  track.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  track.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+  });
+  track.onclick = (e) => {
+    if (e.target.tagName !== "IMG") return;
+    $("#lightboxImg").src = e.target.src;
+    $("#lightbox").hidden = false;
+  };
+  go(0);
+
+  // ---------- Calendar ----------
+  (function () {
+    const first = new Date(Date.UTC(party.y, party.m - 1, 1)).getUTCDay(); // 0=CN
+    const days = new Date(Date.UTC(party.y, party.m, 0)).getUTCDate();
+    const offset = (first + 6) % 7; // bắt đầu từ T2
+    let html = `<h4>Tháng ${pad(party.m)} / ${party.y}</h4><div class="cal-grid">`;
+    ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].forEach((d) => (html += `<span class="dow">${d}</span>`));
+    for (let i = 0; i < offset; i++) html += "<span></span>";
+    for (let d = 1; d <= days; d++) html += `<span class="${d === party.day ? "hl" : ""}">${d}</span>`;
+    $("#calendar").innerHTML = html + "</div>";
+  })();
+
+  // ---------- Countdown ----------
+  function tick() {
+    let s = Math.max(0, Math.floor((party.d - Date.now()) / 1000));
+    $("#cdD").textContent = Math.floor(s / 86400); s %= 86400;
+    $("#cdH").textContent = pad(Math.floor(s / 3600)); s %= 3600;
+    $("#cdM").textContent = pad(Math.floor(s / 60));
+    $("#cdS").textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- Google Calendar ----------
+  const gfmt = (iso) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  $("#gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(`Đám cưới ${W.groom.short} & ${W.bride.short}`)}` +
+    `&dates=${gfmt(W.party.datetime)}/${gfmt(W.party.endtime || W.party.datetime)}` +
+    `&location=${encodeURIComponent(`${W.party.venue}, ${W.party.address}`)}`;
+
+  // ---------- Map, dress code, timeline ----------
+  $("#mapFrame").src = W.party.mapEmbed;
+  $("#mapBtn").href = W.party.mapUrl;
+  $("#swatches").innerHTML = W.dressCode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
+  $("#timeline").innerHTML = W.timeline
+    .map((t) => `<li class="reveal"><span class="t">${esc(t.time)}</span><span class="dot"></span><span class="n">${esc(t.title)}</span></li>`)
+    .join("");
+
+  // ---------- Forms (RSVP + lời chúc) ----------
+  async function send(form) {
+    const data = Object.fromEntries(new FormData(form));
+    if (!W.formEndpoint) return true; // chưa cấu hình: chỉ lưu cục bộ
+    const res = await fetch(W.formEndpoint, {
+      method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  }
+  $("#rsvpForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = $("#rsvpMsg");
+    msg.textContent = "Đang gửi...";
+    try {
+      const ok = await send(e.target);
+      msg.textContent = ok ? "Cảm ơn bạn đã xác nhận! ♡" : "Gửi thất bại, vui lòng thử lại.";
+      if (ok) e.target.reset();
+    } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
+  });
+
+  const WKEY = "wedding-wishes";
+  const sample = [
+    { name: "Mỹ Linh", message: "Chúc hai bạn trăm năm hạnh phúc, vạn sự như ý!", at: Date.now() - 864e5 },
+    { name: "Trọng Nhân", message: "Chúc mừng hai bạn về chung một nhà!", at: Date.now() - 2 * 864e5 },
+  ];
+  const loadWishes = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } };
+  function renderWishes() {
+    const list = [...loadWishes(), ...sample];
+    $("#wishes").innerHTML = list.map((w) =>
+      `<div class="wish"><b>${esc(w.name)}</b><time>${new Date(w.at).toLocaleString("vi-VN")}</time><p>${esc(w.message)}</p></div>`
+    ).join("");
+  }
+  renderWishes();
+  $("#wishForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const fd = new FormData(f);
+    const w = { name: String(fd.get("name")).trim(), message: String(fd.get("message")).trim(), at: Date.now() };
+    if (!w.name || !w.message) return;
+    try { await send(f); } catch {}
+    localStorage.setItem(WKEY, JSON.stringify([w, ...loadWishes()]));
+    f.reset(); renderWishes();
+  });
+
+  // ---------- Gifts ----------
+  $("#gifts").innerHTML = W.gifts.map((g) => `
+    <div class="gift">
+      <p class="upper small">${esc(g.label)}</p>
+      <img src="${esc(g.qr)}" alt="Mã QR ${esc(g.bank)}">
+      <p><b>${esc(g.bank)}</b></p>
+      <p class="acc">${esc(g.account)}</p>
+      <p class="muted">${esc(g.name)}</p>
+      <button class="copy" data-acc="${esc(g.account)}">Sao chép số tài khoản</button>
+    </div>`).join("");
+  $("#gifts").onclick = async (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.acc); b.textContent = "Đã sao chép ✓"; } catch { b.textContent = b.dataset.acc; }
+  };
+  $("#giftBtn").onclick = () => ($("#giftModal").hidden = false);
+  document.querySelectorAll(".modal").forEach((m) =>
+    m.addEventListener("click", (e) => { if (e.target === m || e.target.closest(".modal-close")) m.hidden = true; })
+  );
+
+  // ---------- Music ----------
+  const bgm = $("#bgm"), mbtn = $("#musicBtn");
+  if (W.music) {
+    bgm.src = W.music; mbtn.hidden = false;
+    mbtn.onclick = () => (bgm.paused ? bgm.play() : bgm.pause());
+    bgm.onplay = () => mbtn.classList.add("playing");
+    bgm.onpause = () => mbtn.classList.remove("playing");
+  }
+
+  // ---------- Petals ----------
+  function petal() {
+    const p = document.createElement("span");
+    p.className = "petal";
+    const dur = 7 + Math.random() * 6;
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = dur + "s";
+    p.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
+    p.style.setProperty("--rot", (Math.random() * 720) + "deg");
+    p.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+    $("#petals").appendChild(p);
+    setTimeout(() => p.remove(), dur * 1000);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(petal, 700);
+
+  // ---------- Reveal ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // ---------- Open cover ----------
+  function openCard() {
+    $("#cover").classList.add("hide");
+    document.body.classList.remove("locked");
+    if (W.music) bgm.play().catch(() => {});
+  }
+  $("#openBtn").onclick = openCard;
+  if (new URLSearchParams(location.search).get("open") === "1") openCard();
+})();
