@@ -78,6 +78,13 @@
       <p class="hero-date script" id="heroDate"></p>
     </section>
 
+    <!-- LỜI NGỎ -->
+    <section class="section quote-section" id="quoteSection">
+      <svg class="quote-heart reveal"><use href="#heart"/></svg>
+      <p class="quote reveal" data-bind="quote.text"></p>
+      <p class="quote-intro reveal" data-bind="quote.intro"></p>
+    </section>
+
     <!-- THÔNG TIN LỄ CƯỚI -->
     <section class="section paper">
       <h3 class="title reveal">Thông Tin Lễ Cưới</h3>
@@ -150,11 +157,8 @@
 
     <!-- ĐỊA ĐIỂM -->
     <section class="section">
-      <h3 class="title reveal" data-bind="venue.title"></h3>
-      <p class="place reveal" data-bind="venue.name"></p>
-      <p class="muted reveal" data-bind="venue.address"></p>
-      <div class="map reveal"><iframe id="mapFrame" loading="lazy" title="Bản đồ"></iframe></div>
-      <a class="btn reveal" id="mapBtn" target="_blank" rel="noopener">Chỉ đường</a>
+      <h3 class="title reveal">Địa Điểm</h3>
+      <div class="venues" id="venues"></div>
     </section>
 
     <!-- DRESS CODE -->
@@ -177,6 +181,13 @@
         <span class="lid"></span><span class="box"></span><span class="ribbon"></span>
       </button>
       <p class="muted italic">Nhấn để mở</p>
+    </section>
+
+    <!-- LỜI CẢM ƠN -->
+    <section class="section paper thanks" id="thanksSection">
+      <div class="thanks-photo reveal"><img id="thanksImg" alt="Cô dâu chú rể" loading="lazy" /></div>
+      <h3 class="script thanks-title reveal">Thank You</h3>
+      <p class="reveal" data-bind="thanks.text"></p>
     </section>
 
     <footer class="footer">

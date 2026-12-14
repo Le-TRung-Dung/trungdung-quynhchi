@@ -35,14 +35,36 @@ window.WEDDING = {
     start: "",
   },
 
-  // Địa điểm hiển thị bản đồ
-  venue: {
-    title: "Lễ Cưới Được Tổ Chức Tại",
-    name: "Tư Gia Nhà Trai",
-    address: "Ngõ 35, thôn Lương Bằng, xã Lương Bằng, Hưng Yên",
-    // Nên thay bằng link ghim chính xác từ Google Maps (Chia sẻ > Sao chép đường liên kết)
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Ng%C3%B5%2035%20th%C3%B4n%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%20x%C3%A3%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%20H%C6%B0ng%20Y%C3%AAn",
-    mapEmbed: "https://maps.google.com/maps?q=th%C3%B4n%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%2C%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%2C%20H%C6%B0ng%20Y%C3%AAn&z=15&output=embed",
+  // Địa điểm có bản đồ. Mục nào để address "" sẽ tự ẩn.
+  // mapUrl: link Google Maps (Chia sẻ > Sao chép đường liên kết) để bấm "Chỉ đường".
+  // mapEmbed: để "" thì tự tạo bản đồ theo address.
+  venues: [
+    {
+      label: "Nhà Trai",
+      name: "Tư Gia Nhà Trai",
+      address: "Ngõ 35, thôn Lương Bằng, xã Lương Bằng, Hưng Yên",
+      mapUrl: "",
+      mapEmbed: "https://maps.google.com/maps?q=th%C3%B4n%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%2C%20L%C6%B0%C6%A1ng%20B%E1%BA%B1ng%2C%20H%C6%B0ng%20Y%C3%AAn&z=15&output=embed",
+    },
+    {
+      label: "Nhà Gái",
+      name: "Tư Gia Nhà Gái",
+      address: "", // TODO: điền địa chỉ nhà gái
+      mapUrl: "",
+      mapEmbed: "",
+    },
+  ],
+
+  // Lời ngỏ ngay dưới ảnh bìa
+  quote: {
+    text: "Hôn nhân không phải là đích đến, mà là hành trình hai người cùng nắm tay nhau đi qua mọi ngày bình thường nhất.",
+    intro: "Và chúng mình đã quyết định bắt đầu hành trình ấy. Thật vui nếu có bạn cùng chung vui trong ngày đặc biệt này.",
+  },
+
+  // Lời cảm ơn cuối thiệp
+  thanks: {
+    photo: "images/album-2.jpg",
+    text: "Cảm ơn bạn đã dành thời gian đọc tấm thiệp này. Sự có mặt và lời chúc phúc của bạn là món quà ý nghĩa nhất đối với gia đình chúng mình.",
   },
 
   // Bỏ trống để ẩn

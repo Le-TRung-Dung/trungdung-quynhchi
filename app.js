@@ -122,11 +122,24 @@
   $("#gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     `&text=${encodeURIComponent(`Đám cưới ${W.groom.short} & ${W.bride.short}`)}` +
     `&dates=${dates}` +
-    `&location=${encodeURIComponent(`${W.venue.name}, ${W.venue.address}`)}`;
+    `&location=${encodeURIComponent(`${W.venues[0].name}, ${W.venues[0].address}`)}`;
 
   // ---------- Map, dress code, timeline ----------
-  if (W.venue.mapEmbed) $("#mapFrame").src = W.venue.mapEmbed; else hide(".map");
-  if (W.venue.mapUrl) $("#mapBtn").href = W.venue.mapUrl; else hide("#mapBtn");
+  // Địa điểm: mỗi bên một thẻ có bản đồ + nút chỉ đường
+  const q = (a) => encodeURIComponent(a);
+  $("#venues").innerHTML = W.venues.filter((v) => v.address).map((v) => `
+    <div class="venue reveal">
+      <p class="label">${esc(v.label)}</p>
+      <p class="place">${esc(v.name)}</p>
+      <p class="muted">${esc(v.address)}</p>
+      <div class="map"><iframe loading="lazy" title="Bản đồ ${esc(v.label)}"
+        src="${esc(v.mapEmbed || `https://maps.google.com/maps?q=${q(v.address)}&z=15&output=embed`)}"></iframe></div>
+      <a class="btn" target="_blank" rel="noopener"
+        href="${esc(v.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q(v.address)}`)}">Chỉ đường</a>
+    </div>`).join("");
+  if (!W.quote || !W.quote.text) hide("#quoteSection");
+  if (W.thanks && W.thanks.text) { if (W.thanks.photo) $("#thanksImg").src = W.thanks.photo; else hide(".thanks-photo"); }
+  else hide("#thanksSection");
   if (!W.dressCode.note && !W.dressCode.colors.length) hide("#dressSection");
   if (!W.timeline.length) hide("#timelineSection");
   if (!W.gifts.length) hide("#giftSection");

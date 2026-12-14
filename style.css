@@ -259,3 +259,24 @@ main { max-width: 560px; margin: 0 auto; background: var(--cream); box-shadow: 0
   padding: .35rem .7rem; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
 }
 @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(122,92,72,.25); } }
+
+/* Lời ngỏ */
+.quote-section { padding: 3.5rem 2rem; }
+.quote-heart { width: 22px; height: 22px; color: var(--brown); display: block; margin: 0 auto 1.2rem; }
+.quote { font-size: 1.35rem; font-style: italic; line-height: 1.6; color: var(--dark); }
+.quote::before, .quote::after { font-family: var(--script); font-size: 2.2rem; color: var(--sand); line-height: 0; vertical-align: -.5rem; }
+.quote::before { content: "“"; margin-right: .2rem; }
+.quote::after { content: "”"; margin-left: .2rem; }
+.quote-intro { margin-top: 1.2rem; color: var(--muted); font-size: 1rem; }
+
+/* Địa điểm 2 bên */
+.venues { display: grid; gap: 2.6rem; }
+.venue .place { font-size: 1.35rem; }
+.venue + .venue { padding-top: 2.6rem; border-top: 1px dashed var(--sand); }
+
+/* Lời cảm ơn */
+.thanks-photo { width: 70%; margin: 0 auto 1.6rem; padding: 10px 10px 34px; background: #fff; box-shadow: 0 14px 30px rgba(74,55,43,.18); transform: rotate(2deg); }
+.thanks-photo.reveal.in { transform: rotate(2deg); }
+.thanks-photo img { aspect-ratio: 3/4; object-fit: cover; width: 100%; object-position: 50% 30%; }
+.thanks-title { font-size: 2.8rem; margin-bottom: .6rem; }
+.thanks p { color: var(--dark); }
