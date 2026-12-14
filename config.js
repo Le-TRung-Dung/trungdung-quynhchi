@@ -52,14 +52,16 @@ window.WEDDING = {
   timeline: [],
 
   // Ảnh: bỏ ảnh vào thư mục images/ rồi sửa tên file ở đây
-  cover: "images/cover.svg",
+  cover: "images/cover.jpg",
   album: [
-    "images/album-1.svg",
-    "images/album-2.svg",
-    "images/album-3.svg",
-    "images/album-4.svg",
-    "images/album-5.svg",
-    "images/album-6.svg",
+    "images/album-8.jpg",
+    "images/album-5.jpg",
+    "images/album-1.jpg",
+    "images/album-2.jpg",
+    "images/album-4.jpg",
+    "images/album-3.jpg",
+    "images/album-6.jpg",
+    "images/album-7.jpg",
   ],
 
   // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).
