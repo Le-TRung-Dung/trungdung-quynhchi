@@ -72,9 +72,5 @@ window.WEDDING = {
   // { label: "Mừng cưới đến chú rể", bank: "Vietcombank", account: "0123456789", name: "LE TRUNG DUNG", qr: "images/qr-groom.png" }
   gifts: [],
 
-  // Xác nhận tham dự: dán endpoint Formspree (https://formspree.io).
-  // Để "" thì xác nhận tham dự sẽ KHÔNG được gửi về đâu cả.
-  formEndpoint: "",
-
   footer: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
 };

@@ -135,27 +135,6 @@
     .map((t) => `<li class="reveal"><span class="t">${esc(t.time)}</span><span class="dot"></span><span class="n">${esc(t.title)}</span></li>`)
     .join("");
 
-  // ---------- Forms (RSVP + lời chúc) ----------
-  async function send(form) {
-    const data = Object.fromEntries(new FormData(form));
-    if (!W.formEndpoint) return true; // chưa cấu hình: chỉ lưu cục bộ
-    const res = await fetch(W.formEndpoint, {
-      method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    return res.ok;
-  }
-  $("#rsvpForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = $("#rsvpMsg");
-    msg.textContent = "Đang gửi...";
-    try {
-      const ok = await send(e.target);
-      msg.textContent = ok ? "Cảm ơn bạn đã xác nhận! ♡" : "Gửi thất bại, vui lòng thử lại.";
-      if (ok) e.target.reset();
-    } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
-  });
-
   // ---------- Gifts ----------
   $("#gifts").innerHTML = W.gifts.map((g) => `
     <div class="gift">

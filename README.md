@@ -6,8 +6,6 @@ Website thiệp cưới tĩnh (HTML/CSS/JS thuần), tông nâu tối giản. Kh
 - Toàn bộ tên, ngày giờ, địa điểm, lịch trình, tài khoản mừng cưới: sửa trong `config.js`.
 - Ảnh: bỏ ảnh thật vào `images/` (jpg/png/webp), rồi sửa tên file `cover`, `album`, `qr` trong `config.js`.
 - Nhạc nền: bỏ file mp3 vào `music/`, đặt `music: "music/ten-bai.mp3"`.
-- Xác nhận tham dự / lời chúc: tạo form miễn phí ở https://formspree.io, dán endpoint vào `formEndpoint`.
-  Chưa cấu hình thì lời chúc chỉ lưu trên máy người xem.
 - Link mở thẳng thiệp (bỏ qua màn bìa): thêm `?open=1` vào cuối link.
 
 ## 2. Xem thử trên máy
