@@ -251,3 +251,11 @@ main { max-width: 560px; margin: 0 auto; background: var(--cream); box-shadow: 0
 }
 #ytBox.show { transform: none; opacity: 1; pointer-events: auto; }
 #ytBox iframe { display: block; }
+/* Nút nhạc nhấp nháy khi trình duyệt chặn, mời khách bấm để bật */
+.music-btn.hint { animation: pulse 1.2s ease-in-out infinite; }
+.music-btn.hint::after {
+  content: "Bấm để bật nhạc"; position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-family: var(--sans); font-size: .72rem; background: #fff; color: var(--brown);
+  padding: .35rem .7rem; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(122,92,72,.25); } }

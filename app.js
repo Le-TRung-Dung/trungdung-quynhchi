@@ -166,36 +166,50 @@
     bgm.onplay = () => setPlaying(true);
     bgm.onpause = () => setPlaying(false);
   } else if (W.youtube && W.youtube.id) {
-    // Nhạc từ YouTube: trình phát nhỏ hiện ở góc khi đang phát
-    const id = W.youtube.id;
+    // Nhạc từ YouTube. Trình duyệt chặn tự phát có tiếng, nên video tự chạy
+    // ở chế độ tắt tiếng ngay khi vào trang; bấm "Mở thiệp" thì bật tiếng.
+    // Trình phát nhỏ hiện ở góc khi đang phát có tiếng.
+    const id = W.youtube.id, start = W.youtube.start || 0;
     const box = document.createElement("div");
     box.id = "ytBox";
     box.innerHTML = '<div id="ytPlayer"></div>';
     document.body.appendChild(box);
     mbtn.hidden = false;
-    let yt, ready = false, want = false;
+    let yt, ready = false, want = false, started = false;
+    const fail = () => { mbtn.hidden = true; box.remove(); };
+    const isOn = () => ready && yt.getPlayerState() === YT.PlayerState.PLAYING && !yt.isMuted();
+    const refresh = () => {
+      const on = isOn();
+      setPlaying(on); box.classList.toggle("show", on);
+      mbtn.classList.toggle("hint", want && !on);
+    };
+    const sound = () => {
+      yt.unMute(); yt.setVolume(70);
+      if (!started) { started = true; yt.seekTo(start, true); } // phát lại từ đầu bài lần đầu
+      yt.playVideo();
+      setTimeout(refresh, 1500);
+    };
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player("ytPlayer", {
         width: 200, height: 113, videoId: id,
-        playerVars: { start: W.youtube.start || 0, loop: 1, playlist: id, playsinline: 1, controls: 0, rel: 0 },
+        playerVars: { autoplay: 1, mute: 1, start, loop: 1, playlist: id, playsinline: 1, controls: 0, rel: 0 },
         events: {
-          onReady: () => { ready = true; yt.setVolume(70); if (want) yt.playVideo(); },
-          onStateChange: (e) => {
-            const on = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
-            setPlaying(on); box.classList.toggle("show", on);
-          },
-          onError: () => { mbtn.hidden = true; box.remove(); },
+          onReady: () => { ready = true; yt.mute(); yt.playVideo(); if (want) sound(); },
+          onStateChange: refresh,
+          onError: fail,
         },
       });
     };
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
-    tag.onerror = () => { mbtn.hidden = true; box.remove(); };
+    tag.onerror = fail;
     document.head.appendChild(tag);
-    playMusic = () => { want = true; if (ready) yt.playVideo(); };
+    playMusic = () => { want = true; if (ready) sound(); else setTimeout(refresh, 4000); };
     toggleMusic = () => {
-      if (!ready) return playMusic();
-      yt.getPlayerState() === YT.PlayerState.PLAYING ? yt.pauseVideo() : yt.playVideo();
+      want = true;
+      if (!ready) return refresh();
+      if (isOn()) { yt.pauseVideo(); want = false; } else sound();
+      setTimeout(refresh, 300);
     };
   }
   mbtn.onclick = () => toggleMusic();
