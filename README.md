@@ -15,15 +15,15 @@ python -m http.server 5173
 Mở http://localhost:5173
 
 ## 3. Đưa lên mạng (CI/CD bằng GitHub Pages, miễn phí)
-1. Tạo repo mới trên GitHub (vd `thiep-cuoi`).
+1. Tạo repo mới trên GitHub (vd `trungdung-quynhchi`).
 2. Đẩy code lên nhánh `main`:
    ```
-   git remote add origin https://github.com/<tai-khoan>/thiep-cuoi.git
+   git remote add origin https://github.com/<tai-khoan>/trungdung-quynhchi.git
    git push -u origin main
    ```
 3. Trên GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. Mỗi lần `git push` lên `main`, workflow `.github/workflows/deploy.yml` tự deploy.
-   Link mặc định: `https://<tai-khoan>.github.io/thiep-cuoi/`
+   Link mặc định: `https://<tai-khoan>.github.io/trungdung-quynhchi/`
 
 ## 4. Gắn tên miền riêng
 1. Tạo file `CNAME` ở thư mục gốc, nội dung là tên miền, vd: `thiepcuoi.namvy.vn`. Commit và push.
