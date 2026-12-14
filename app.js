@@ -161,9 +161,10 @@
   if (W.music) {
     // Nhạc từ file mp3
     bgm.src = W.music; mbtn.hidden = false;
-    playMusic = () => bgm.play().catch(() => {});
+    // Trình duyệt chặn phát thì nút ♪ nhấp nháy mời khách bấm
+    playMusic = () => bgm.play().catch(() => mbtn.classList.add("hint"));
     toggleMusic = () => (bgm.paused ? playMusic() : bgm.pause());
-    bgm.onplay = () => setPlaying(true);
+    bgm.onplay = () => { setPlaying(true); mbtn.classList.remove("hint"); };
     bgm.onpause = () => setPlaying(false);
   } else if (W.youtube && W.youtube.id) {
     // Nhạc từ YouTube. Trình duyệt chặn tự phát có tiếng, nên video tự chạy

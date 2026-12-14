@@ -63,10 +63,10 @@ window.WEDDING = {
   ],
 
   // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).
-  music: "",
+  music: "music/ngay-dau-tien.mp3", // Đức Phúc - Ngày Đầu Tiên
   // Cách 2: video YouTube — id là phần sau "v=" trong link, start là giây bắt đầu.
   // Để id "" nếu không dùng.
-  youtube: { id: "rIXhXaQ8tiM", start: 0 }, // Đức Phúc - Ngày Đầu Tiên
+  youtube: { id: "", start: 0 },
 
   // Hộp quà mừng — bỏ trống để ẩn. Mẫu:
   // { label: "Mừng cưới đến chú rể", bank: "Vietcombank", account: "0123456789", name: "LE TRUNG DUNG", qr: "images/qr-groom.png" }
