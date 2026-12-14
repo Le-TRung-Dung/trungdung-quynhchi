@@ -156,17 +156,6 @@
     } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
   });
 
-  $("#wishForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = $("#wishMsg");
-    msg.textContent = "Đang gửi...";
-    try {
-      const ok = await send(e.target);
-      msg.textContent = ok ? "Cảm ơn lời chúc của bạn! ♡" : "Gửi thất bại, vui lòng thử lại.";
-      if (ok) e.target.reset();
-    } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
-  });
-
   // ---------- Gifts ----------
   $("#gifts").innerHTML = W.gifts.map((g) => `
     <div class="gift">
