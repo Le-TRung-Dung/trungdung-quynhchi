@@ -242,3 +242,12 @@ main { max-width: 560px; margin: 0 auto; background: var(--cream); box-shadow: 0
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Trình phát YouTube (nhạc nền) */
+#ytBox {
+  position: fixed; left: 14px; bottom: 14px; z-index: 40; width: 200px; height: 113px;
+  border-radius: 8px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  transform: translateY(160px); opacity: 0; pointer-events: none; transition: transform .4s, opacity .4s;
+}
+#ytBox.show { transform: none; opacity: 1; pointer-events: auto; }
+#ytBox iframe { display: block; }

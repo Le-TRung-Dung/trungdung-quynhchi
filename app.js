@@ -156,28 +156,15 @@
     } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
   });
 
-  const WKEY = "wedding-wishes";
-  const sample = [
-    { name: "Mỹ Linh", message: "Chúc hai bạn trăm năm hạnh phúc, vạn sự như ý!", at: Date.now() - 864e5 },
-    { name: "Trọng Nhân", message: "Chúc mừng hai bạn về chung một nhà!", at: Date.now() - 2 * 864e5 },
-  ];
-  const loadWishes = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } };
-  function renderWishes() {
-    const list = [...loadWishes(), ...sample];
-    $("#wishes").innerHTML = list.map((w) =>
-      `<div class="wish"><b>${esc(w.name)}</b><time>${new Date(w.at).toLocaleString("vi-VN")}</time><p>${esc(w.message)}</p></div>`
-    ).join("");
-  }
-  renderWishes();
   $("#wishForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const f = e.target;
-    const fd = new FormData(f);
-    const w = { name: String(fd.get("name")).trim(), message: String(fd.get("message")).trim(), at: Date.now() };
-    if (!w.name || !w.message) return;
-    try { await send(f); } catch {}
-    localStorage.setItem(WKEY, JSON.stringify([w, ...loadWishes()]));
-    f.reset(); renderWishes();
+    const msg = $("#wishMsg");
+    msg.textContent = "Đang gửi...";
+    try {
+      const ok = await send(e.target);
+      msg.textContent = ok ? "Cảm ơn lời chúc của bạn! ♡" : "Gửi thất bại, vui lòng thử lại.";
+      if (ok) e.target.reset();
+    } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
   });
 
   // ---------- Gifts ----------
@@ -201,12 +188,49 @@
 
   // ---------- Music ----------
   const bgm = $("#bgm"), mbtn = $("#musicBtn");
+  let playMusic = () => {}, toggleMusic = () => {};
+  const setPlaying = (on) => mbtn.classList.toggle("playing", on);
   if (W.music) {
+    // Nhạc từ file mp3
     bgm.src = W.music; mbtn.hidden = false;
-    mbtn.onclick = () => (bgm.paused ? bgm.play() : bgm.pause());
-    bgm.onplay = () => mbtn.classList.add("playing");
-    bgm.onpause = () => mbtn.classList.remove("playing");
+    playMusic = () => bgm.play().catch(() => {});
+    toggleMusic = () => (bgm.paused ? playMusic() : bgm.pause());
+    bgm.onplay = () => setPlaying(true);
+    bgm.onpause = () => setPlaying(false);
+  } else if (W.youtube && W.youtube.id) {
+    // Nhạc từ YouTube: trình phát nhỏ hiện ở góc khi đang phát
+    const id = W.youtube.id;
+    const box = document.createElement("div");
+    box.id = "ytBox";
+    box.innerHTML = '<div id="ytPlayer"></div>';
+    document.body.appendChild(box);
+    mbtn.hidden = false;
+    let yt, ready = false, want = false;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player("ytPlayer", {
+        width: 200, height: 113, videoId: id,
+        playerVars: { start: W.youtube.start || 0, loop: 1, playlist: id, playsinline: 1, controls: 0, rel: 0 },
+        events: {
+          onReady: () => { ready = true; yt.setVolume(70); if (want) yt.playVideo(); },
+          onStateChange: (e) => {
+            const on = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
+            setPlaying(on); box.classList.toggle("show", on);
+          },
+          onError: () => { mbtn.hidden = true; box.remove(); },
+        },
+      });
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.onerror = () => { mbtn.hidden = true; box.remove(); };
+    document.head.appendChild(tag);
+    playMusic = () => { want = true; if (ready) yt.playVideo(); };
+    toggleMusic = () => {
+      if (!ready) return playMusic();
+      yt.getPlayerState() === YT.PlayerState.PLAYING ? yt.pauseVideo() : yt.playVideo();
+    };
   }
+  mbtn.onclick = () => toggleMusic();
 
   // ---------- Petals ----------
   function petal() {
@@ -233,7 +257,7 @@
   function openCard() {
     $("#cover").classList.add("hide");
     document.body.classList.remove("locked");
-    if (W.music) bgm.play().catch(() => {});
+    playMusic();
   }
   $("#openBtn").onclick = openCard;
   if (new URLSearchParams(location.search).get("open") === "1") openCard();

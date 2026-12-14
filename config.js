@@ -62,15 +62,18 @@ window.WEDDING = {
     "images/album-6.svg",
   ],
 
-  // Nhạc nền (mp3 trong thư mục music/). Để "" nếu không dùng.
+  // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).
   music: "",
+  // Cách 2: video YouTube — id là phần sau "v=" trong link, start là giây bắt đầu.
+  // Để id "" nếu không dùng.
+  youtube: { id: "rIXhXaQ8tiM", start: 0 }, // Đức Phúc - Ngày Đầu Tiên
 
   // Hộp quà mừng — bỏ trống để ẩn. Mẫu:
   // { label: "Mừng cưới đến chú rể", bank: "Vietcombank", account: "0123456789", name: "LE TRUNG DUNG", qr: "images/qr-groom.png" }
   gifts: [],
 
   // Xác nhận tham dự & lời chúc: dán endpoint Formspree (https://formspree.io).
-  // Để "" thì lời chúc chỉ lưu trên máy người xem.
+  // Để "" thì xác nhận và lời chúc sẽ KHÔNG được gửi về đâu cả.
   formEndpoint: "",
 
   footer: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
