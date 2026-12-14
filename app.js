@@ -26,19 +26,33 @@
   });
   document.title = `Thiệp Cưới ${W.groom.short} & ${W.bride.short}`;
 
-  const party = parts(W.party.datetime);
-  const cer = parts(W.ceremony.datetime);
+  const iso = (date, time) => `${date}T${time || "00:00"}:00+07:00`;
+  const hide = (sel) => { const el = $(sel); if (el) el.hidden = true; };
+  const cer = parts(iso(W.ceremony.date, W.ceremony.time));
+  cer.hasTime = !!W.ceremony.time;
+  const hasParty = !!W.party.date;
+  // Sự kiện chính: tiệc cưới nếu có, không thì lễ thành hôn
+  const party = hasParty ? parts(iso(W.party.date, W.party.time)) : cer;
+  party.hasTime = hasParty ? !!W.party.time : cer.hasTime;
   $("#coverDate").textContent = `${party.day} tháng ${pad(party.m)}, ${party.y}`;
   $("#heroDate").textContent = `${pad(party.day)} . ${pad(party.m)} . ${party.y}`;
   $("#footerNames").textContent = `${W.groom.short} & ${W.bride.short}`;
 
   function dateBox(p) {
     return `<div class="side">${DOW[p.wd]}</div>
-      <div><span class="hour">${p.hh}:${p.mm}</span><span class="day">${pad(p.day)}</span></div>
+      <div>${p.hasTime ? `<span class="hour">${p.hh}:${p.mm}</span>` : ""}<span class="day">${pad(p.day)}</span></div>
       <div class="side">Tháng ${pad(p.m)}<br/>${p.y}</div>`;
   }
   $("#ceremonyDate").innerHTML = dateBox(cer);
-  $("#partyDate").innerHTML = dateBox(party);
+  if (hasParty) {
+    $("#partyDate").innerHTML = dateBox(party);
+    hide("#saveDateTitle");
+    if (!W.party.welcome && !W.party.start) hide("#partyTimes");
+  } else hide("#partyInfo");
+  if (!cer.hasTime) hide("#cerAt");
+  if (!W.ceremony.lunar) hide('[data-bind="ceremony.lunar"]');
+  if (!W.brideFamily.address) hide('[data-bind="brideFamily.address"]');
+  if (!W.groomFamily.address) hide('[data-bind="groomFamily.address"]');
 
   // ---------- Images ----------
   $("#coverImg").src = W.cover;
@@ -95,15 +109,27 @@
   tick(); setInterval(tick, 1000);
 
   // ---------- Google Calendar ----------
-  const gfmt = (iso) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const gfmt = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const ymd = (p) => `${p.y}${pad(p.m)}${pad(p.day)}`;
+  let dates;
+  if (party.hasTime) {
+    const end = hasParty && W.party.endTime ? new Date(iso(W.party.date, W.party.endTime)) : new Date(party.d.getTime() + 3 * 36e5);
+    dates = `${gfmt(party.d)}/${gfmt(end)}`;
+  } else {
+    const next = parts(new Date(party.d.getTime() + 864e5).toISOString());
+    dates = `${ymd(party)}/${ymd(next)}`; // sự kiện cả ngày
+  }
   $("#gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     `&text=${encodeURIComponent(`Đám cưới ${W.groom.short} & ${W.bride.short}`)}` +
-    `&dates=${gfmt(W.party.datetime)}/${gfmt(W.party.endtime || W.party.datetime)}` +
-    `&location=${encodeURIComponent(`${W.party.venue}, ${W.party.address}`)}`;
+    `&dates=${dates}` +
+    `&location=${encodeURIComponent(`${W.venue.name}, ${W.venue.address}`)}`;
 
   // ---------- Map, dress code, timeline ----------
-  $("#mapFrame").src = W.party.mapEmbed;
-  $("#mapBtn").href = W.party.mapUrl;
+  if (W.venue.mapEmbed) $("#mapFrame").src = W.venue.mapEmbed; else hide(".map");
+  if (W.venue.mapUrl) $("#mapBtn").href = W.venue.mapUrl; else hide("#mapBtn");
+  if (!W.dressCode.note && !W.dressCode.colors.length) hide("#dressSection");
+  if (!W.timeline.length) hide("#timelineSection");
+  if (!W.gifts.length) hide("#giftSection");
   $("#swatches").innerHTML = W.dressCode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
   $("#timeline").innerHTML = W.timeline
     .map((t) => `<li class="reveal"><span class="t">${esc(t.time)}</span><span class="dot"></span><span class="n">${esc(t.title)}</span></li>`)

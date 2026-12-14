@@ -103,7 +103,7 @@
       </div>
       <p class="upper reveal">Lễ thành hôn được cử hành tại</p>
       <p class="place reveal" data-bind="ceremony.place"></p>
-      <p class="upper small reveal">Vào lúc</p>
+      <p class="upper small reveal" id="cerAt">Vào lúc</p>
       <div class="datebox reveal" id="ceremonyDate"></div>
       <p class="muted italic reveal" data-bind="ceremony.lunar"></p>
     </section>
@@ -122,14 +122,17 @@
 
     <!-- TIỆC CƯỚI -->
     <section class="section paper">
+      <div id="partyInfo">
       <h3 class="title reveal">Thông Tin Tiệc Cưới</h3>
       <p class="upper small reveal">Tiệc cưới sẽ diễn ra vào lúc:</p>
       <div class="datebox reveal" id="partyDate"></div>
       <p class="muted italic reveal" data-bind="party.lunar"></p>
-      <div class="two reveal">
+      <div class="two reveal" id="partyTimes">
         <div><p class="upper small">Đón khách</p><p class="time" data-bind="party.welcome"></p></div>
         <div><p class="upper small">Khai tiệc</p><p class="time" data-bind="party.start"></p></div>
       </div>
+      </div>
+      <h3 class="title reveal" id="saveDateTitle">Save The Date</h3>
 
       <div class="calendar reveal" id="calendar"></div>
 
@@ -148,22 +151,22 @@
 
     <!-- ĐỊA ĐIỂM -->
     <section class="section">
-      <h3 class="title reveal">Tiệc Cưới Sẽ Tổ Chức Tại</h3>
-      <p class="place reveal" data-bind="party.venue"></p>
-      <p class="muted reveal" data-bind="party.address"></p>
+      <h3 class="title reveal" data-bind="venue.title"></h3>
+      <p class="place reveal" data-bind="venue.name"></p>
+      <p class="muted reveal" data-bind="venue.address"></p>
       <div class="map reveal"><iframe id="mapFrame" loading="lazy" title="Bản đồ"></iframe></div>
       <a class="btn reveal" id="mapBtn" target="_blank" rel="noopener">Chỉ đường</a>
     </section>
 
     <!-- DRESS CODE -->
-    <section class="section paper">
+    <section class="section paper" id="dressSection">
       <h3 class="title reveal">Dress Code</h3>
       <p class="muted italic reveal" data-bind="dressCode.note"></p>
       <div class="swatches reveal" id="swatches"></div>
     </section>
 
     <!-- LỊCH TRÌNH -->
-    <section class="section">
+    <section class="section" id="timelineSection">
       <h3 class="title reveal">Lịch Trình Ngày Cưới</h3>
       <ol class="timeline" id="timeline"></ol>
     </section>
@@ -205,7 +208,7 @@
     </section>
 
     <!-- HỘP QUÀ -->
-    <section class="section paper">
+    <section class="section paper" id="giftSection">
       <h3 class="title reveal">Hộp Quà Mừng</h3>
       <button class="giftbox reveal" id="giftBtn" aria-label="Mở hộp quà">
         <span class="lid"></span><span class="box"></span><span class="ribbon"></span>
