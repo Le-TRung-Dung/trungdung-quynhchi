@@ -14,7 +14,7 @@ window.WEDDING = {
   brideFamily: {
     father: "Ngàn",
     mother: "Sinh",
-    address: "",
+    address: "Thôn Thanh Xuân, xã Song Mai, Hưng Yên",
   },
 
   // Lễ thành hôn — date: "YYYY-MM-DD", time: "HH:MM" (để "" nếu chưa chốt giờ)
@@ -49,7 +49,7 @@ window.WEDDING = {
     {
       label: "Nhà Gái",
       name: "Tư Gia Nhà Gái",
-      address: "", // TODO: điền địa chỉ nhà gái
+      address: "Thôn Thanh Xuân, xã Song Mai, Hưng Yên",
       mapUrl: "",
       mapEmbed: "",
     },
