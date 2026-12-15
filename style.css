@@ -285,3 +285,5 @@ main { max-width: 560px; margin: 0 auto; background: var(--cream); box-shadow: 0
 #footerNames { line-height: 1.2; }
 #footerNames span { display: block; white-space: nowrap; }
 #footerNames i { display: block; font-style: normal; font-size: 1.5rem; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

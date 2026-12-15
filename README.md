@@ -31,3 +31,10 @@ Mở http://localhost:5173
    - Tên miền con (`thiepcuoi.namvy.vn`): thêm bản ghi **CNAME** `thiepcuoi` → `<tai-khoan>.github.io`
    - Tên miền gốc (`namvy.vn`): thêm 4 bản ghi **A** → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 3. GitHub: **Settings → Pages → Custom domain** nhập tên miền, đợi kiểm tra DNS xong thì tick **Enforce HTTPS**.
+
+## Xác nhận tham dự (Google Sheets)
+
+Form trên thiệp gửi về Google Apps Script (`apps-script/rsvp.gs`), mỗi lượt là 1 dòng trong tab
+"Xác nhận tham dự" của Google Sheet. Link Web App nằm ở `rsvpEndpoint` trong `config.js`.
+Sửa script thì vào Apps Script > Triển khai > Quản lý tùy chọn triển khai > sửa > Phiên bản mới,
+để link giữ nguyên.

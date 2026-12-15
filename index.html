@@ -159,6 +159,7 @@
 
       <div class="btn-row reveal">
         <a class="btn" id="gcalBtn" target="_blank" rel="noopener">Thêm vào lịch</a>
+        <a class="btn btn-outline" id="rsvpBtn" href="#rsvp">Xác nhận tham dự</a>
       </div>
     </section>
 
@@ -179,6 +180,32 @@
     <section class="section" id="timelineSection">
       <h3 class="title reveal">Lịch Trình Ngày Cưới</h3>
       <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- XÁC NHẬN THAM DỰ -->
+    <section class="section paper" id="rsvp">
+      <h3 class="title reveal">Xác Nhận Tham Dự</h3>
+      <p class="muted reveal">Để gia đình chuẩn bị chu đáo, bạn vui lòng xác nhận giúp chúng mình nhé!</p>
+      <form class="form reveal" id="rsvpForm">
+        <input name="name" placeholder="Họ và tên *" required maxlength="100" />
+        <input name="phone" placeholder="Số điện thoại" maxlength="20" inputmode="tel" />
+        <select name="side">
+          <option>Khách nhà trai</option>
+          <option>Khách nhà gái</option>
+        </select>
+        <select name="attend">
+          <option>Sẽ tham dự</option>
+          <option>Không thể tham dự</option>
+        </select>
+        <select name="guests">
+          <option value="1">Đi 1 người</option><option value="2">Đi 2 người</option>
+          <option value="3">Đi 3 người</option><option value="4">Đi 4 người trở lên</option>
+        </select>
+        <textarea name="message" rows="3" placeholder="Lời nhắn gửi cô dâu chú rể" maxlength="500"></textarea>
+        <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <button class="btn" type="submit">Gửi xác nhận</button>
+        <p class="form-msg" id="rsvpMsg"></p>
+      </form>
     </section>
 
     <!-- HỘP QUÀ -->

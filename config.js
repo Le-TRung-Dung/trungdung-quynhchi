@@ -94,6 +94,10 @@ window.WEDDING = {
 
   // Hộp quà mừng — bỏ trống để ẩn. Mẫu:
   // { label: "Mừng cưới đến chú rể", bank: "Vietcombank", account: "0123456789", name: "LE TRUNG DUNG", qr: "images/qr-groom.png" }
+  // Xác nhận tham dự: link Web App của Google Apps Script (xem apps-script/rsvp.gs).
+  // Để trống thì mục Xác nhận tham dự tự ẩn.
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyAV0yHWS4K32Mrsg4sBAQB1rIUxa4waGI7yZANbW5O7Pbx57GHF0on1xF2rhr8EuL0/exec",
+
   // Hộp quà mừng. Chưa có số tài khoản thì để account: "" (nút sao chép tự ẩn).
   gifts: [
     { label: "Mừng cưới đến chú rể", qr: "images/qr-groom.svg", bank: "Đang cập nhật", account: "", name: "LÊ TRUNG DŨNG" },

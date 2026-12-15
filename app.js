@@ -148,6 +148,23 @@
     .map((t) => `<li class="reveal"><span class="t">${esc(t.time)}</span><span class="dot"></span><span class="n">${esc(t.title)}</span></li>`)
     .join("");
 
+  // ---------- Xác nhận tham dự (ghi vào Google Sheets qua Apps Script) ----------
+  if (!W.rsvpEndpoint) { hide("#rsvp"); hide("#rsvpBtn"); }
+  $("#rsvpForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target, msg = $("#rsvpMsg"), btn = form.querySelector("button");
+    if (form.website.value) return; // chặn bot
+    const data = new URLSearchParams(new FormData(form));
+    data.delete("website");
+    msg.textContent = "Đang gửi..."; btn.disabled = true;
+    try {
+      await fetch(W.rsvpEndpoint, { method: "POST", mode: "no-cors", body: data });
+      msg.textContent = "Cảm ơn bạn đã xác nhận! ♡";
+      form.reset();
+    } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
+    btn.disabled = false;
+  });
+
   // ---------- Gifts ----------
   $("#gifts").innerHTML = W.gifts.map((g) => `
     <div class="gift">
