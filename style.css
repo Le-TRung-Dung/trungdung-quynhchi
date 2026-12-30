@@ -84,9 +84,9 @@ main {
 
 /* ---------- Hai họ, lời mời ---------- */
 .invite { padding-top: 1.6rem; }
-.families { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; font-size: .92rem; }
+.families { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 -.9rem; font-size: .92rem; }
 .families h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; margin-bottom: .4rem; }
-.families .caps { text-transform: uppercase; }
+.families .caps { text-transform: uppercase; white-space: nowrap; font-size: min(.92rem, 3.6vw); }
 .names { position: relative; margin: 3rem 0 2.6rem; font-family: var(--tall); font-weight: 400; font-size: clamp(2.1rem, 10vw, 2.9rem); line-height: 1.25; text-transform: uppercase; color: var(--olive); }
 .names p { position: relative; white-space: nowrap; }
 .monogram { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 11rem; line-height: 1; text-transform: none; color: #dfe4cf; }

@@ -12,9 +12,9 @@ window.WEDDING = {
     address: "Ngõ 35, thôn Lương Bằng, xã Lương Bằng, Hưng Yên",
   },
   brideFamily: {
-    father: "Ngàn",
-    mother: "Sinh",
-    address: "Thôn Thanh Xuân, xã Song Mai, Hưng Yên",
+    father: "Phạm Ngọc Ngàn",
+    mother: "Vũ Thị Sinh",
+    address: "Thôn Song Mai, xã Hiệp Cường, Hưng Yên",
   },
 
   // Lễ thành hôn — date: "YYYY-MM-DD", time: "HH:MM" (để "" nếu chưa chốt giờ)
@@ -49,9 +49,10 @@ window.WEDDING = {
     {
       label: "Nhà Gái",
       name: "Tư Gia Nhà Gái",
-      address: "Thôn Thanh Xuân, xã Song Mai, Hưng Yên",
-      mapUrl: "",
-      mapEmbed: "",
+      address: "Thôn Song Mai, xã Hiệp Cường, Hưng Yên",
+      // Google không nhận ra tên thôn, nên lấy mốc Trường THCS Song Mai (xã Hiệp Cường)
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=20.7349593%2C106.044163",
+      mapEmbed: "https://maps.google.com/maps?q=20.7349593,106.044163&z=15&output=embed",
     },
   ],
 
