@@ -3,8 +3,8 @@
 //  Mục nào để trống ("" hoặc []) sẽ tự ẩn khỏi thiệp.
 // =============================================================
 window.WEDDING = {
-  groom: { short: "Trung Dũng", full: "Lê Trung Dũng", photo: "images/groom.jpg" },
-  bride: { short: "Quỳnh Chi", full: "Phạm Quỳnh Chi", photo: "images/bride.jpg" },
+  groom: { short: "Trung Dũng", full: "Lê Trung Dũng", photo: "images/groom-garden.jpg" },
+  bride: { short: "Quỳnh Chi", full: "Phạm Quỳnh Chi", photo: "images/bride-studio.jpg" },
 
   groomFamily: {
     father: "Lê Vĩnh Phú",
@@ -73,18 +73,24 @@ window.WEDDING = {
   timeline: [],
 
   // Ảnh: bỏ ảnh vào thư mục images/ rồi sửa tên file ở đây
-  // hero: ảnh đầu thiệp, nền trong suốt, viền cọ (làm từ images/cover.jpg)
+  // hero: ảnh đầu thiệp, nền trong suốt, viền cọ
   // album: ảnh ngang thì ghi { src: "...", wide: true } để chiếm trọn hàng
-  hero: "images/hero.webp",
+  hero: "images/hero-garden.webp",
   album: [
-    { src: "images/album-7.jpg", wide: true },
-    "images/album-8.jpg",
-    "images/album-2.jpg",
-    "images/album-3.jpg",
-    "images/album-5.jpg",
-    { src: "images/album-1.jpg", wide: true },
-    "images/album-4.jpg",
-    "images/album-6.jpg",
+    { src: "images/wedding-01.jpg", wide: true },
+    "images/wedding-02.jpg",
+    "images/wedding-03.jpg",
+    "images/wedding-04.jpg",
+    "images/wedding-05.jpg",
+    { src: "images/wedding-06.jpg", wide: true },
+    "images/wedding-07.jpg",
+    "images/wedding-08.jpg",
+    "images/wedding-09.jpg",
+    "images/wedding-10.jpg",
+    { src: "images/wedding-11.jpg", wide: true },
+    { src: "images/wedding-12.jpg", wide: true },
+    "images/wedding-13.jpg",
+    "images/wedding-14.jpg",
   ],
 
   // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).

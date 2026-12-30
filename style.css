@@ -124,10 +124,9 @@ main {
 /* ---------- Album ---------- */
 .album-section { padding-bottom: 11rem; }
 .album { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.shot { border: 0; padding: 0; background: var(--tint); cursor: zoom-in; border-radius: 4px; overflow: hidden; aspect-ratio: 3 / 4; }
+.shot { border: 0; padding: 0; background: var(--tint); cursor: zoom-in; border-radius: 4px; overflow: hidden; aspect-ratio: 2 / 3; }
 .shot.wide { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
-/* neo theo đáy ảnh để cắt bỏ phần trần phòng chụp */
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform .6s; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .shot:hover img { transform: scale(1.03); }
 .f-c { width: 330px; left: -60px; bottom: -40px; }
 
