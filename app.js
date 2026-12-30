@@ -58,10 +58,10 @@
   $("#coverImg").src = W.hero;
   if (W.groom.photo && W.bride.photo) { $("#groomImg").src = W.groom.photo; $("#brideImg").src = W.bride.photo; }
   else hide("#polaroids");
-  // Mỗi ảnh là "duong-dan.jpg" (ảnh dọc) hoặc { src: "duong-dan.jpg", wide: true } (ảnh ngang)
+  // Mỗi ảnh là "duong-dan.jpg" (ảnh dọc) hoặc { src: "duong-dan.jpg", wide: true } (ảnh ngang), big: true (ảnh dọc nổi bật)
   $("#album").innerHTML = W.album.map((p, i) => {
     const src = p.src || p;
-    return `<button class="shot${p.wide ? " wide" : ""}" aria-label="Xem ảnh ${i + 1}"><img src="${esc(src)}" alt="Ảnh cưới ${i + 1}" loading="lazy"></button>`;
+    return `<button class="shot${p.wide ? " wide" : p.big ? " big" : ""}" aria-label="Xem ảnh ${i + 1}"><img src="${esc(src)}" alt="Ảnh cưới ${i + 1}" loading="lazy"></button>`;
   }).join("");
   $("#album").onclick = (e) => {
     const b = e.target.closest(".shot"); if (!b) return;
