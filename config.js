@@ -95,7 +95,7 @@ window.WEDDING = {
   ],
 
   // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).
-  music: "music/ngay-dau-tien.mp3", // Đức Phúc - Ngày Đầu Tiên
+  music: "music/cam-on-tinh-yeu-toi.mp3", // Nhà Thăng Hoa - Cảm Ơn Tình Yêu Tôi
   // Cách 2: video YouTube — id là phần sau "v=" trong link, start là giây bắt đầu.
   // Để id "" nếu không dùng.
   youtube: { id: "", start: 0 },
