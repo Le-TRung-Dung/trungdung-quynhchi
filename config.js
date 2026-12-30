@@ -75,11 +75,9 @@ window.WEDDING = {
 
   // Ảnh: bỏ ảnh vào thư mục images/ rồi sửa tên file ở đây
   // hero: ảnh đầu thiệp, nền trong suốt, viền cọ
-  // album: ảnh ngang thì ghi { src: "...", wide: true } để chiếm trọn hàng;
-  // ảnh dọc nổi bật thì ghi { src: "...", big: true }
-  hero: "images/hero-garden-2.webp",
+  // album: ảnh ngang thì ghi { src: "...", wide: true } để chiếm trọn hàng
+  hero: "images/hero-garden-3.webp",
   album: [
-    { src: "images/wedding-15.jpg", big: true },
     { src: "images/wedding-01.jpg", wide: true },
     "images/wedding-02.jpg",
     "images/wedding-03.jpg",
