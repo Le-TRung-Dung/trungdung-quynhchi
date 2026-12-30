@@ -3,8 +3,8 @@
 //  Mục nào để trống ("" hoặc []) sẽ tự ẩn khỏi thiệp.
 // =============================================================
 window.WEDDING = {
-  groom: { short: "Trung Dũng", full: "Lê Trung Dũng", role: "Út Nam" },
-  bride: { short: "Quỳnh Chi", full: "Phạm Quỳnh Chi", role: "Út Nữ" },
+  groom: { short: "Trung Dũng", full: "Lê Trung Dũng", photo: "images/groom.jpg" },
+  bride: { short: "Quỳnh Chi", full: "Phạm Quỳnh Chi", photo: "images/bride.jpg" },
 
   groomFamily: {
     father: "Lê Vĩnh Phú",
@@ -63,7 +63,6 @@ window.WEDDING = {
 
   // Lời cảm ơn cuối thiệp
   thanks: {
-    photo: "images/album-2.jpg",
     text: "Cảm ơn bạn đã dành thời gian đọc tấm thiệp này. Sự có mặt và lời chúc phúc của bạn là món quà ý nghĩa nhất đối với gia đình chúng mình.",
   },
 
@@ -74,16 +73,18 @@ window.WEDDING = {
   timeline: [],
 
   // Ảnh: bỏ ảnh vào thư mục images/ rồi sửa tên file ở đây
-  cover: "images/cover.jpg",
+  // hero: ảnh đầu thiệp, nền trong suốt, viền cọ (làm từ images/cover.jpg)
+  // album: ảnh ngang thì ghi { src: "...", wide: true } để chiếm trọn hàng
+  hero: "images/hero.webp",
   album: [
+    { src: "images/album-7.jpg", wide: true },
     "images/album-8.jpg",
-    "images/album-5.jpg",
-    "images/album-1.jpg",
     "images/album-2.jpg",
-    "images/album-4.jpg",
     "images/album-3.jpg",
+    "images/album-5.jpg",
+    { src: "images/album-1.jpg", wide: true },
+    "images/album-4.jpg",
     "images/album-6.jpg",
-    "images/album-7.jpg",
   ],
 
   // Nhạc nền. Cách 1: file mp3 trong thư mục music/ (ưu tiên nếu có).

@@ -34,57 +34,40 @@
   // Sự kiện chính: tiệc cưới nếu có, không thì lễ thành hôn
   const party = hasParty ? parts(iso(W.party.date, W.party.time)) : cer;
   party.hasTime = hasParty ? !!W.party.time : cer.hasTime;
-  $("#coverDate").textContent = `${party.day} tháng ${pad(party.m)}, ${party.y}`;
-  $("#heroDate").textContent = `${pad(party.day)} . ${pad(party.m)} . ${party.y}`;
-  $("#footerNames").innerHTML = `<span>${esc(W.groom.short)}</span><i>&amp;</i><span>${esc(W.bride.short)}</span>`;
+  const both = `${esc(W.groom.short)} &amp; ${esc(W.bride.short)}`;
+  const initial = (n) => n.trim().split(/\s+/).pop()[0];
+  $("#coverNames").innerHTML = $("#heroNames").innerHTML = $("#footerNames").innerHTML = both;
+  $("#sealText").textContent = `${initial(W.groom.short)}&${initial(W.bride.short)}`;
+  $("#monogram").textContent = initial(W.groom.short) + initial(W.bride.short);
 
   function dateBox(p) {
-    return `<div class="side">${DOW[p.wd]}</div>
-      <div>${p.hasTime ? `<span class="hour">${p.hh}:${p.mm}</span>` : ""}<span class="day">${pad(p.day)}</span></div>
-      <div class="side">Tháng ${pad(p.m)}<br/>${p.y}</div>`;
+    return `<p class="dow">${DOW[p.wd]}</p>
+      <div class="date-row"><span class="side">Tháng ${p.m}</span><span class="day">${pad(p.day)}</span><span class="side">Năm ${p.y}</span></div>
+      ${p.hasTime ? `<p class="hour">${p.hh}:${p.mm}</p>` : ""}`;
   }
   $("#ceremonyDate").innerHTML = dateBox(cer);
   if (hasParty) {
     $("#partyDate").innerHTML = dateBox(party);
-    hide("#saveDateTitle");
-    if (!W.party.welcome && !W.party.start) hide("#partyTimes");
+    $("#partyTimes").textContent = [W.party.welcome && `Đón khách ${W.party.welcome}`, W.party.start && `Khai tiệc ${W.party.start}`].filter(Boolean).join(" · ");
   } else hide("#partyInfo");
-  if (!cer.hasTime) hide("#cerAt");
   if (!W.ceremony.lunar) hide('[data-bind="ceremony.lunar"]');
   if (!W.brideFamily.address) hide('[data-bind="brideFamily.address"]');
   if (!W.groomFamily.address) hide('[data-bind="groomFamily.address"]');
 
   // ---------- Images ----------
-  $("#coverImg").src = W.cover;
-  const track = $("#albumTrack"), thumbs = $("#thumbs");
-  W.album.forEach((src, i) => {
-    track.insertAdjacentHTML("beforeend", `<img src="${esc(src)}" alt="Ảnh ${i + 1}" loading="lazy" data-i="${i}">`);
-    thumbs.insertAdjacentHTML("beforeend", `<img src="${esc(src)}" alt="" loading="lazy" data-i="${i}">`);
-  });
-  let idx = 0, timer;
-  function go(i) {
-    idx = (i + W.album.length) % W.album.length;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    $("#albumCount").textContent = `${idx + 1} / ${W.album.length}`;
-    thumbs.querySelectorAll("img").forEach((t, j) => t.classList.toggle("active", j === idx));
-    clearInterval(timer);
-    timer = setInterval(() => go(idx + 1), 4500);
-  }
-  $(".album .prev").onclick = () => go(idx - 1);
-  $(".album .next").onclick = () => go(idx + 1);
-  thumbs.onclick = (e) => e.target.dataset.i && go(+e.target.dataset.i);
-  let sx = 0;
-  track.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
-  track.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-  });
-  track.onclick = (e) => {
-    if (e.target.tagName !== "IMG") return;
-    $("#lightboxImg").src = e.target.src;
+  $("#coverImg").src = W.hero;
+  if (W.groom.photo && W.bride.photo) { $("#groomImg").src = W.groom.photo; $("#brideImg").src = W.bride.photo; }
+  else hide("#polaroids");
+  // Mỗi ảnh là "duong-dan.jpg" (ảnh dọc) hoặc { src: "duong-dan.jpg", wide: true } (ảnh ngang)
+  $("#album").innerHTML = W.album.map((p, i) => {
+    const src = p.src || p;
+    return `<button class="shot${p.wide ? " wide" : ""}" aria-label="Xem ảnh ${i + 1}"><img src="${esc(src)}" alt="Ảnh cưới ${i + 1}" loading="lazy"></button>`;
+  }).join("");
+  $("#album").onclick = (e) => {
+    const b = e.target.closest(".shot"); if (!b) return;
+    $("#lightboxImg").src = $("img", b).src;
     $("#lightbox").hidden = false;
   };
-  go(0);
 
   // ---------- Calendar ----------
   (function () {
@@ -127,29 +110,42 @@
   // ---------- Map, dress code, timeline ----------
   // Địa điểm: mỗi bên một thẻ có bản đồ + nút chỉ đường
   const q = (a) => encodeURIComponent(a);
+  const mapLink = (v) => v.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q(v.address)}`;
+  $("#ceremonyAddress").textContent = W.venues[0].address;
+  Object.assign($("#directionBtn"), { href: mapLink(W.venues[0]), target: "_blank", rel: "noopener" });
   $("#venues").innerHTML = W.venues.filter((v) => v.address).map((v) => `
     <div class="venue reveal">
-      <p class="label">${esc(v.label)}</p>
-      <p class="place">${esc(v.name)}</p>
-      <p class="muted">${esc(v.address)}</p>
+      <p class="place">${esc(v.label)}</p>
+      <p class="address">${esc(v.address)}</p>
       <div class="map"><iframe loading="lazy" title="Bản đồ ${esc(v.label)}"
         src="${esc(v.mapEmbed || `https://maps.google.com/maps?q=${q(v.address)}&z=15&output=embed`)}"></iframe></div>
-      <a class="btn" target="_blank" rel="noopener"
-        href="${esc(v.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q(v.address)}`)}">Chỉ đường</a>
+      <a class="btn-line" target="_blank" rel="noopener" href="${esc(mapLink(v))}">Chỉ đường</a>
     </div>`).join("");
   if (!W.quote || !W.quote.text) hide("#quoteSection");
-  if (W.thanks && W.thanks.text) { if (W.thanks.photo) $("#thanksImg").src = W.thanks.photo; else hide(".thanks-photo"); }
-  else hide("#thanksSection");
+  if (!W.thanks || !W.thanks.text) hide("#thanksText");
   if (!W.dressCode.note && !W.dressCode.colors.length) hide("#dressSection");
   if (!W.timeline.length) hide("#timelineSection");
   if (!W.gifts.length) hide("#giftSection");
   $("#swatches").innerHTML = W.dressCode.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("");
   $("#timeline").innerHTML = W.timeline
-    .map((t) => `<li class="reveal"><span class="t">${esc(t.time)}</span><span class="dot"></span><span class="n">${esc(t.title)}</span></li>`)
+    .map((t) => `<li><b>${esc(t.time)}</b><span>${esc(t.title)}</span></li>`)
     .join("");
+  // Khung viền vỏ sò quanh lịch trình
+  $("#scallop").innerHTML = (() => {
+    const n = 40, pt = (i, k) => { const t = (i / n) * 2 * Math.PI; return [150 + (138 - k) * Math.cos(t), 210 + (198 - k) * Math.sin(t)]; };
+    let d = "", dots = "";
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pt(i, 8), [x2, y2] = pt(i + 1, 8), [cx, cy] = pt(i + 0.5, -9), [hx, hy] = pt(i + 0.5, 6);
+      d += `M${x} ${y}Q${cx} ${cy} ${x2} ${y2}`;
+      dots += `<circle cx="${hx}" cy="${hy}" r="3.4"/>`;
+    }
+    return `<path d="${d}" fill="none" stroke="#6f8060" stroke-width="2.4"/><ellipse cx="150" cy="210" rx="122" ry="182" fill="none" stroke="#6f8060" stroke-width="1"/><g fill="#eec3c8">${dots}</g>`;
+  })();
 
   // ---------- Xác nhận tham dự (ghi vào Google Sheets qua Apps Script) ----------
-  if (!W.rsvpEndpoint) { hide("#rsvp"); hide("#rsvpBtn"); }
+  if (!W.rsvpEndpoint) hide("#rsvp");
+  const syncGuests = () => { const f = $("#rsvpForm"); f.guests.disabled = f.attend.value !== "Sẽ tham dự"; };
+  $("#rsvpForm").addEventListener("change", syncGuests);
   $("#rsvpForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.target, msg = $("#rsvpMsg"), btn = form.querySelector("button");
@@ -160,7 +156,7 @@
     try {
       await fetch(W.rsvpEndpoint, { method: "POST", mode: "no-cors", body: data });
       msg.textContent = "Cảm ơn bạn đã xác nhận! ♡";
-      form.reset();
+      form.reset(); syncGuests();
     } catch { msg.textContent = "Gửi thất bại, vui lòng thử lại."; }
     btn.disabled = false;
   });
@@ -258,7 +254,7 @@
     $("#petals").appendChild(p);
     setTimeout(() => p.remove(), dur * 1000);
   }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(petal, 700);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(petal, 1500);
 
   // ---------- Reveal ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -267,11 +263,13 @@
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
   // ---------- Open cover ----------
-  function openCard() {
-    $("#cover").classList.add("hide");
-    document.body.classList.remove("locked");
+  function openCard(skip) {
+    const cover = $("#cover");
+    if (cover.classList.contains("opening")) return;
+    cover.classList.add("opening"); // nắp phong bì mở, rồi thiệp hiện ra
     playMusic();
+    setTimeout(() => { cover.classList.add("hide"); document.body.classList.remove("locked"); }, skip === true ? 0 : 1300);
   }
-  $("#openBtn").onclick = openCard;
-  if (new URLSearchParams(location.search).get("open") === "1") openCard();
+  $("#openBtn").onclick = () => openCard();
+  if (new URLSearchParams(location.search).get("open") === "1") openCard(true);
 })();
